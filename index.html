@@ -128,6 +128,35 @@ footer{padding-bottom:95px}
 }
 @media(max-width:370px){.nav-call{display:none}.service-grid{grid-template-columns:1fr}.actions .button{flex:1}.form{padding:14px}.request{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Otomatik müşteri asistanı */
+.chat-launcher{position:fixed;z-index:30;right:22px;bottom:22px;display:flex;align-items:center;gap:9px;border:0;border-radius:30px;background:#087f83;color:#fff;padding:13px 20px;min-height:56px;font-weight:700;cursor:pointer;box-shadow:0 8px 26px #102e3d35}
+.chat-launcher:hover{background:#066a6e}
+.chat-launcher .chat-icon{width:27px;height:23px;background:#fff;color:#087f83;border-radius:9px;display:grid;place-items:center;position:relative;font-size:14px;font-weight:bold;letter-spacing:1px}
+.chat-launcher .chat-icon::after{content:"";position:absolute;border-top:6px solid #fff;border-right:7px solid transparent;bottom:-3px;left:4px}
+.chat-widget{position:fixed;right:22px;bottom:90px;width:min(370px,calc(100vw - 30px));max-height:min(610px,calc(100dvh - 110px));z-index:40;background:white;color:var(--ink);border:1px solid #cadddc;border-radius:20px;box-shadow:0 18px 60px #102e3d3b;overflow:hidden;display:flex;flex-direction:column}
+.chat-widget[hidden]{display:none}
+.chat-head{background:#104b56;color:white;padding:16px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-shrink:0}
+.chat-head strong{font-size:16px;line-height:1.3;display:block}
+.chat-head small{font-size:12px;color:#d4e9e9;display:block;margin-top:3px}
+.chat-close{border:1px solid #ffffff55;color:white;background:transparent;border-radius:9px;cursor:pointer;width:36px;height:36px;font-size:25px;line-height:1;flex-shrink:0}
+.chat-body{overflow:auto;padding:15px;display:flex;flex-direction:column;gap:13px;flex:1;min-height:70px;overscroll-behavior:contain}
+.chat-log{display:flex;flex-direction:column;gap:9px}
+.chat-message{font-size:14px;line-height:1.5;padding:11px 13px;border-radius:14px;max-width:92%;overflow-wrap:anywhere}
+.chat-message.bot{background:#eaf5f4;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-message.visitor{background:#104b56;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-actions{display:flex;flex-wrap:wrap;gap:7px}
+.chat-actions button{padding:8px 10px;border:1px solid #d0e3e1;background:#fff;color:var(--deep);border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;text-align:left;line-height:1.3}
+.chat-actions button:hover{background:#eaf5f4}
+.chat-footer{border-top:1px solid var(--line);padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.chat-input-row{display:flex;gap:6px;min-width:0}
+.chat-input-row input{flex:1;min-width:0;border:1px solid #cadddc;border-radius:9px;padding:10px;font-size:14px;background:white;color:var(--ink)}
+.chat-send{border:0;border-radius:9px;background:#087f83;color:white;padding:9px 12px;cursor:pointer;font-weight:700}
+.chat-wa{display:block;text-align:center;background:#eaf5f4;border-radius:9px;color:#104b56;padding:9px;font-size:13px;font-weight:700}
+.chat-wa:hover{background:#d6eeea}
+.chat-disclaimer{color:var(--muted);font-size:11px;margin:0;line-height:1.4}
+@media(max-width:760px){.chat-launcher{right:14px;bottom:calc(75px + env(safe-area-inset-bottom));padding:11px 15px;min-height:49px;font-size:14px}.chat-widget{right:12px;bottom:calc(135px + env(safe-area-inset-bottom));width:min(370px,calc(100vw - 24px));max-height:calc(100dvh - 154px - env(safe-area-inset-bottom));border-radius:17px}.chat-head{padding:12px 14px}.chat-footer{padding:10px 12px}}
+@media(max-height:550px){.chat-widget{bottom:10px;max-height:calc(100dvh - 20px);right:10px}.chat-launcher{bottom:80px}.chat-disclaimer{display:none}}
+
 </style>
 </head>
 <body>
@@ -179,6 +208,31 @@ footer{padding-bottom:95px}
 </main>
 <footer><div class="shell footer-grid"><div><strong>Dört Mevsim Gülnar Halı Yıkama</strong><p>Mersin · Mezitli ve çevresi</p></div><a class="footer-contact" href="tel:+905321603956">0532 160 39 56</a><a href="https://wa.me/905321603956">WhatsApp</a></div></footer>
 <div class="mobile-bar" aria-label="Hızlı iletişim"><a class="button outline" href="tel:+905321603956">Hemen Ara</a><a class="button primary" href="https://wa.me/905321603956">WhatsApp</a></div>
+<button id="chat-launcher" class="chat-launcher" type="button" aria-controls="chat-widget" aria-expanded="false"><span class="chat-icon" aria-hidden="true">···</span><span>Müşteri Asistanı</span></button>
+<aside id="chat-widget" class="chat-widget" aria-labelledby="chat-title" hidden>
+  <div class="chat-head"><div><strong id="chat-title">Dört Mevsim Asistanı</strong><small>Hazır yanıtlı müşteri desteği</small></div><button type="button" class="chat-close" id="chat-close" aria-label="Asistanı kapat">×</button></div>
+  <div class="chat-body" id="chat-body">
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+      <p class="chat-message bot">Merhaba! Dört Mevsim Gülnar Halı Yıkama'ya hoş geldiniz. Size nasıl yardımcı olabiliriz?</p>
+    </div>
+    <div class="chat-actions" aria-label="Hızlı sorular">
+      <button type="button" data-topic="price">Halı yıkama fiyatı</button>
+      <button type="button" data-topic="pickup">Evden alım ve teslimat</button>
+      <button type="button" data-topic="sofa">Koltuk yıkama</button>
+      <button type="button" data-topic="area">Hizmet bölgesi</button>
+      <button type="button" data-topic="appointment">Randevu almak istiyorum</button>
+    </div>
+  </div>
+  <div class="chat-footer">
+    <form id="chat-input-form" class="chat-input-row">
+      <input id="chat-question" type="text" maxlength="180" aria-label="Sorunuz" placeholder="Sorunuzu yazın..." autocomplete="off" required>
+      <button class="chat-send" type="submit">Gönder</button>
+    </form>
+    <a class="chat-wa" id="chat-wa" href="https://wa.me/905321603956">WhatsApp'tan işletmeye yaz</a>
+    <p class="chat-disclaimer">Bu asistan hazır yanıtlarla çalışır. Kesin fiyat ve randevu için işletmeyle iletişime geçin.</p>
+  </div>
+</aside>
+
 <script>
 const select=document.getElementById('service');
 document.querySelectorAll('[data-service]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -194,6 +248,59 @@ const parts=['Merhaba, Dört Mevsim Gülnar Halı Yıkama için hizmet talebi ol
 parts.push('Fiyat ve uygun gün hakkında bilgi verebilir misiniz?');
 location.href='https://wa.me/905321603956?text='+encodeURIComponent(parts.join('\n'));
 });
+(function(){
+'use strict';
+const launcher=document.getElementById('chat-launcher');
+const widget=document.getElementById('chat-widget');
+const close=document.getElementById('chat-close');
+const log=document.getElementById('chat-log');
+const body=document.getElementById('chat-body');
+const form=document.getElementById('chat-input-form');
+const field=document.getElementById('chat-question');
+const wa=document.getElementById('chat-wa');
+const answers={
+ price:{question:'Halı yıkama fiyatı nedir?',answer:'Fiyat, halınızın türü ve yaklaşık metrekaresine göre değişebilir. Güncel fiyatı öğrenmek için halı adedinizi ve ölçülerinizi WhatsApp üzerinden iletebilirsiniz.',message:'Merhaba, halı yıkama fiyatı hakkında bilgi alabilir miyim?'},
+ pickup:{question:'Evden alım ve teslimat var mı?',answer:'Evet, halılarınız için adresten alım ve teslimat hizmetimiz bulunmaktadır. Mahallenizi WhatsApp üzerinden ileterek uygun gün hakkında bilgi alabilirsiniz.',message:'Merhaba, adresimden halı alımı ve teslimat için bilgi rica ediyorum.'},
+ sofa:{question:'Koltuk yıkama yapıyor musunuz?',answer:'Evet, yerinde koltuk yıkama hizmetimiz bulunuyor. Koltuk sayınızı ve mahallenizi ileterek fiyat ve uygun randevu günü sorabilirsiniz.',message:'Merhaba, yerinde koltuk yıkama hizmeti hakkında bilgi rica ediyorum.'},
+ mattress:{question:'Yatak yıkama yapıyor musunuz?',answer:'Evet, yerinde yatak yıkama hizmetimiz bulunmaktadır. Yatağınızın boyutunu ve mahallenizi ileterek bilgi alabilirsiniz.',message:'Merhaba, yerinde yatak yıkama için bilgi rica ediyorum.'},
+ curtain:{question:'Stor perde yıkıyor musunuz?',answer:'Evet, stor perde yıkama hizmetimiz var. Perde adedini ve yaklaşık ölçülerini WhatsApp üzerinden iletebilirsiniz.',message:'Merhaba, stor perde yıkama hizmeti hakkında bilgi rica ediyorum.'},
+ area:{question:'Hangi bölgelere hizmet veriyorsunuz?',answer:'Mersin Mezitli ve çevresine hizmet veriyoruz. Mahallenize hizmet verilip verilmediğini WhatsApp üzerinden sorabilirsiniz.',message:'Merhaba, bulunduğum mahalleye hizmet veriyor musunuz?'},
+ appointment:{question:'Randevu almak istiyorum.',answer:'Memnuniyetle! Uygun randevu günü için WhatsApp üzerinden işletmeyle görüşebilir veya sitedeki hizmet talebi formunu doldurabilirsiniz. Randevu işletmenin onayıyla kesinleşir.',message:'Merhaba, temizlik hizmeti için randevu almak istiyorum.'},
+ timing:{question:'Teslimat ne zaman yapılır?',answer:'Teslim süresi ve uygun alım günü, iş yoğunluğuna ve halınızın durumuna göre değişebilir. Güncel bilgi için WhatsApp üzerinden işletmeye yazabilirsiniz.',message:'Merhaba, halı teslim süresi hakkında bilgi alabilir miyim?'},
+ hours:{question:'Çalışma saatleri nedir?',answer:'Güncel çalışma saatleri için 0532 160 39 56 numarasından veya WhatsApp üzerinden işletmeyle iletişime geçebilirsiniz.',message:'Merhaba, çalışma saatleriniz hakkında bilgi alabilir miyim?'},
+ services:{question:'Hangi hizmetleri sunuyorsunuz?',answer:'Halı yıkama, stor perde yıkama, yerinde koltuk ve yatak yıkama hizmetlerimiz var. Halılar için adresten alım ve teslimat desteği de sunuyoruz.',message:'Merhaba, hizmetleriniz hakkında ayrıntılı bilgi almak istiyorum.'},
+ other:{question:'Başka bir sorum var.',answer:'Bu soruyu hazır yanıtlarım arasında bulamadım. WhatsApp üzerinden işletmeye ulaşarak doğru bilgi alabilirsiniz.',message:'Merhaba, bir temizlik hizmeti hakkında bilgi almak istiyorum.'}
+};
+function normalize(s){return s.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');}
+function topicFor(s){const t=normalize(s);
+ if(/teslim\s*sure|kac\s*gun|ne\s*zaman\s*teslim|ne\s*zaman\s*gelir|ne\s*kadar\s*surer/.test(t))return 'timing';
+ if(/fiyat|ucret|tutar|ne\s*kadar|metrekare|m2|m²|\btl\b/.test(t))return 'price';
+ if(/calisma\s*saat|kacta|acik\s*mi|kapali\s*mi|pazar\s*gunu/.test(t))return 'hours';
+ if(/evden|adresten|alim|alir\s*mi|teslim|getir|servis/.test(t))return 'pickup';
+ if(/randevu|rezervasyon|siparis|gun\s*al/.test(t))return 'appointment';
+ if(/koltuk|oturma\s*grubu/.test(t))return 'sofa';
+ if(/yatak/.test(t))return 'mattress';
+ if(/perde|stor/.test(t))return 'curtain';
+ if(/mezitli|mersin|gulnar|mahalle|bolge|nerede|adres|hizmet\s*veriyor/.test(t))return 'area';
+ if(/hizmet|neler|hali\s*yikama|yikiyor/.test(t))return 'services';
+ return 'other';
+}
+function addMessage(text,who){const p=document.createElement('p');p.className='chat-message '+who;p.textContent=text;log.appendChild(p);}
+function showAnswer(key,question){const a=answers[key]||answers.other;addMessage(question||a.question,'visitor');addMessage(a.answer,'bot');
+ // Mesaj önceden hazırlanır; WhatsApp'ta gönderme kararı müşteriye aittir.
+ const message=key==='other'&&question?'Merhaba, şu konuda bilgi almak istiyorum: '+question:a.message;
+ wa.href='https://wa.me/905321603956?text='+encodeURIComponent(message);
+ if(log.children.length>25){while(log.children.length>25)log.removeChild(log.firstChild);}
+ body.scrollTop=body.scrollHeight;
+}
+function toggle(open){widget.hidden=!open;launcher.setAttribute('aria-expanded',String(open));if(open){close.focus();}else{launcher.focus();}}
+launcher.addEventListener('click',()=>toggle(widget.hidden));
+close.addEventListener('click',()=>toggle(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!widget.hidden)toggle(false);});
+widget.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>showAnswer(b.dataset.topic)));
+form.addEventListener('submit',e=>{e.preventDefault();const q=field.value.trim();if(!q)return;showAnswer(topicFor(q),q);field.value='';field.focus();});
+})();
+
 </script>
 </body>
 </html>
